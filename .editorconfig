@@ -1,0 +1,13 @@
+root = true
+
+[*.cs]
+# This puts the opening brace { on the same line for classes, methods, loops, etc.
+csharp_new_line_before_open_brace = none
+
+# (Optional) specific overrides if you want them
+# csharp_new_line_before_open_brace = methods, types
+
+# Keeps "else", "catch", and "finally" on the same line as the closing brace }
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
