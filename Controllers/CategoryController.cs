@@ -23,18 +23,6 @@ public class CategoryController : ControllerBase {
 
     [HttpPost]
     public IActionResult CreateCategory([FromBody] CategoryCreateDTO categoryDataFromUser) {
-        if (!ModelState.IsValid) {
-            var errors = ModelState.Where(err => err.Value!.Errors.Count > 0).Select(err => new {
-                Field = err.Key,
-                Errors = err.Value!.Errors.Select(x => x.ErrorMessage).ToArray(),
-            }).ToList();
-
-            var errorString = string.Join("; ", errors.Select(e => 
-            $"{e.Field} : {string.Join(", ", e.Errors)}"
-            ));
-
-            return BadRequest(errorString);
-        }
         Category newCategory = new() {
             CategoryId = Guid.NewGuid(),
             CategoryName = categoryDataFromUser.CategoryName,

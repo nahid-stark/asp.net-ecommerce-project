@@ -32,3 +32,4 @@
 /Users/mohaiminulislamnahid/My Files/asp-dotnet-practice-proj/obj/Debug/net8.0/asp-dotnet-practice-proj.pdb
 /Users/mohaiminulislamnahid/My Files/asp-dotnet-practice-proj/obj/Debug/net8.0/asp-dotnet-practice-proj.genruntimeconfig.cache
 /Users/mohaiminulislamnahid/My Files/asp-dotnet-practice-proj/obj/Debug/net8.0/ref/asp-dotnet-practice-proj.dll
+/Users/mohaiminulislamnahid/My Files/asp-dotnet-practice-proj/obj/Debug/net8.0/asp-dotnet-practice-proj.sourcelink.json
