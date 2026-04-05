@@ -1,4 +1,7 @@
+using asp_dotnet_practice_proj.View;
 using Microsoft.AspNetCore.Mvc;
+
+namespace asp_dotnet_practice_proj.Controllers;
 
 [ApiController]
 [Route("api/v1/category")]
@@ -16,9 +19,13 @@ public class CategoryController : ControllerBase {
             CategoryId = category.CategoryId,
             CategoryName = category.CategoryName,
             Description = category.Description,
-            //CreatedAt = category.CreatedAt,
+            CreatedAt = category.CreatedAt,
         }).ToList();
-        return Ok(categoryList);
+        return Ok(ApiResponseTemplate<List<CategoryReadDTO>>.SuccessResponse(
+            data: categoryList, 
+            statusCode: 200, 
+            message: "Working Fine :)"
+        ));
     }
 
     [HttpPost]
@@ -27,10 +34,23 @@ public class CategoryController : ControllerBase {
             CategoryId = Guid.NewGuid(),
             CategoryName = categoryDataFromUser.CategoryName,
             Description = categoryDataFromUser.Description,
-            CreatedAt = DateTime.UtcNow,
+            CreatedAt = DateTime.Now,
         };
         categories.Add(newCategory);
-        return Created($"/api/v1/categories/{newCategory.CategoryId}", newCategory);
+
+        CategoryReadDTO categoryReadDTO = new() {
+            CategoryId = newCategory.CategoryId,
+            CategoryName = newCategory.CategoryName,
+            Description = newCategory.Description,
+            CreatedAt = newCategory.CreatedAt,
+        };
+        return Created(
+            $"/api/v1/categories/{newCategory.CategoryId}", 
+            ApiResponseTemplate<CategoryReadDTO>.SuccessResponse(
+                statusCode: 201,
+                data: categoryReadDTO,
+                message: "Category Created Successfully :)"
+            ));
     }
 
     [HttpDelete("{categoryId:guid}")]
@@ -49,8 +69,20 @@ public class CategoryController : ControllerBase {
         if (foundCategory == null) {
             return NotFound("No category found with this id!");
         }
-        foundCategory.CategoryName = updatedCategoryData.CategoryName;
-        foundCategory.Description = updatedCategoryData.Description;
-        return NoContent();
+        List<string> changedFields = [];
+        if(!string.IsNullOrWhiteSpace(updatedCategoryData.CategoryName)) {
+            foundCategory.CategoryName = updatedCategoryData.CategoryName;
+            changedFields.Add("Name");
+        }
+        if(!string.IsNullOrWhiteSpace(updatedCategoryData.Description)) {
+            foundCategory.Description = updatedCategoryData.Description;
+            changedFields.Add("Description");
+        }
+        if(changedFields.Count == 0) return BadRequest("No Data Provided For Update Request! :(");
+        else return Ok(ApiResponseTemplate<object>.SuccessResponse(
+            data: null, 
+            statusCode: 200, 
+            message: $"Data Updated for fields {string.Join(", ", changedFields)} :)"
+        ));
     }
 }
