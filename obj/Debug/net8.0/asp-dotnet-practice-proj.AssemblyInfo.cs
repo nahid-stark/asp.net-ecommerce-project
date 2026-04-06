@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("asp-dotnet-practice-proj")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d33c414599a1a227ae63447cf3f7e095174871c5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a2643829b2e33434a94828af178cbe6d742573c")]
 [assembly: System.Reflection.AssemblyProductAttribute("asp-dotnet-practice-proj")]
 [assembly: System.Reflection.AssemblyTitleAttribute("asp-dotnet-practice-proj")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
